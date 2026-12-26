@@ -41,6 +41,10 @@ public final class ScreenTour {
         /// Pause before each audit. In the middle of a transition the audit sees half-transparent text.
         public var settleTime: TimeInterval = 1.2
 
+        /// How many times to repeat the audit of a screen if it timed out. Other errors are not repeated.
+        /// If the last attempt times out too, the test fails and the report lists the screen as not finished.
+        public var timeoutRetries = 1
+
         /// Attach a screenshot of each screen to the test result.
         public var attachesScreenshots = true
 
@@ -78,21 +82,23 @@ public final class ScreenTour {
             attach(XCTAttachment(screenshot: app.screenshot()), name: "\(report.name)-\(screen)")
         }
 
-        var findings: [Finding] = []
-        do {
+        let (findings, error) = AuditRetry.run(retries: configuration.timeoutRetries) { findings in
+            var found: [Finding] = []
+            defer { findings = found }
             try app.performAccessibilityAudit(for: configuration.auditTypes) { issue in
-                findings.append(self.finding(for: issue, screen: screen))
+                found.append(self.finding(for: issue, screen: screen))
                 // The tour reports failures itself, with the name of the screen.
                 return true
             }
-        } catch {
-            // The audit did not finish, for example because it timed out. This is never a pass.
-            XCTFail("\(screen): the audit did not finish: \(error)", file: file, line: line)
         }
 
         // Save first: a failure can stop the test.
-        report.add(screen: screen, findings: findings)
+        report.add(screen: screen, findings: findings, isFinished: error == nil)
         saveReport(file: file, line: line)
+        if let error {
+            // For example, it timed out. This is never a pass.
+            XCTFail("\(screen): the audit did not finish: \(error)", file: file, line: line)
+        }
         if configuration.failsTest {
             for finding in findings where finding.outcome == .failure {
                 XCTFail(finding.message, file: file, line: line)

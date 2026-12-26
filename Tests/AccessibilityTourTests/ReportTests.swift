@@ -24,6 +24,21 @@ final class ReportTests: XCTestCase {
         XCTAssertFalse(report.markdown().contains("###"))
     }
 
+    func testUnfinishedScreenIsMarkedInBothFormats() throws {
+        var report = Report(name: "light")
+        report.add(screen: "sign-in", findings: [])
+        report.add(screen: "catalog", findings: [], isFinished: false)
+
+        let markdown = report.markdown()
+        XCTAssertTrue(markdown.contains("2 screens · 0 to fix · 0 to review · 0 ignored · 1 not finished"), markdown)
+        XCTAssertTrue(markdown.contains("### Audit not finished"), markdown)
+        XCTAssertTrue(markdown.contains("- catalog"), markdown)
+        XCTAssertFalse(markdown.contains("- sign-in"), markdown)
+
+        let decoded = try JSONDecoder().decode(Report.self, from: report.json())
+        XCTAssertEqual(decoded.unfinishedScreens, ["catalog"])
+    }
+
     func testLabelsCannotBreakTheTable() {
         var report = Report(name: "light")
         report.add(screen: "sign-in", findings: [finding(.trait, .failure, label: "One | two\nthree")])

@@ -6,14 +6,17 @@ public struct Report: Codable, Sendable {
     public let name: String
     public private(set) var screens: [String] = []
     public private(set) var findings: [Finding] = []
+    /// Screens where the audit stopped with an error. Their findings can be incomplete.
+    public private(set) var unfinishedScreens: [String] = []
 
     public init(name: String) {
         self.name = name
     }
 
-    public mutating func add(screen: String, findings newFindings: [Finding]) {
+    public mutating func add(screen: String, findings newFindings: [Finding], isFinished: Bool = true) {
         screens.append(screen)
         findings += newFindings
+        if !isFinished { unfinishedScreens.append(screen) }
     }
 
     public var failures: [Finding] {
@@ -38,11 +41,13 @@ public struct Report: Codable, Sendable {
 
     /// Markdown for a pull request comment or a CI job summary.
     public func markdown() -> String {
-        var lines = [
-            "## Accessibility tour: \(name)",
-            "",
-            "\(screens.count) screens · \(failures.count) to fix · \(needsReview.count) to review · \(ignored.count) ignored",
-        ]
+        var summary = "\(screens.count) screens · \(failures.count) to fix · \(needsReview.count) to review · \(ignored.count) ignored"
+        if !unfinishedScreens.isEmpty { summary += " · \(unfinishedScreens.count) not finished" }
+        var lines = ["## Accessibility tour: \(name)", "", summary]
+        if !unfinishedScreens.isEmpty {
+            lines += ["", "### Audit not finished", "", "Findings for these screens can be missing. Run the tour again.", ""]
+            lines += unfinishedScreens.map { "- \(Self.escaped($0))" }
+        }
         lines += section("To fix", failures)
         lines += section("To review by hand", needsReview)
         lines += section("Ignored", ignored, showsReason: true)

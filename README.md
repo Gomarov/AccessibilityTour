@@ -114,6 +114,7 @@ This works in the simulator, because there the tests can write to the disk of th
 - **Criteria are a hint, not a verdict.** Apple does not test against WCAG, and its thresholds can differ. For example, "Hit area is too small" can be fine under WCAG 2.5.8.
 - **The dynamic type check is off by default.** It reports layouts that rearrange themselves for large text. Run the tour with `.largeTextDark` instead. To turn it on, set `configuration.auditTypes = .all`.
 - **Sometimes the audit does not name the element.** This happens often for touch areas in SwiftUI. Compare the finding with the screenshot.
+- **The audit can time out on a slow CI machine.** The tour repeats it once; change this with `configuration.timeoutRetries`. If it still does not finish, the test fails and the report lists the screen under "Audit not finished".
 - **The color scheme stays.** `launch(with:)` changes it for the whole simulator.
 - **Rules can be wrong too.** Read the "Ignored" part of the report from time to time.
 
