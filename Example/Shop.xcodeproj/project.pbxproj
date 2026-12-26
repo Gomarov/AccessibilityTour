@@ -1,0 +1,277 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+		A11700000000000000000001 /* AccessibilityTour in Frameworks */ = {isa = PBXBuildFile; productRef = A11700000000000000000002 /* AccessibilityTour */; };
+		A11700000000000000000003 /* Shop.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Shop.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A11700000000000000000004 /* ShopUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ShopUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A11700000000000000000005 /* Shop */ = {isa = PBXFileSystemSynchronizedRootGroup; path = Shop; sourceTree = "<group>"; };
+		A11700000000000000000006 /* ShopUITests */ = {isa = PBXFileSystemSynchronizedRootGroup; path = ShopUITests; sourceTree = "<group>"; };
+		A11700000000000000000007 = {
+			isa = PBXGroup;
+			children = (
+				A11700000000000000000005 /* Shop */,
+				A11700000000000000000006 /* ShopUITests */,
+				A11700000000000000000008 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A11700000000000000000008 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A11700000000000000000003 /* Shop.app */,
+				A11700000000000000000004 /* ShopUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A11700000000000000000010 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11700000000000000000011 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11700000000000000000012 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11700000000000000000013 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11700000000000000000014 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A11700000000000000000001 /* AccessibilityTour in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11700000000000000000015 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A11700000000000000000020 /* Shop */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A11700000000000000000031;
+			buildPhases = (
+				A11700000000000000000010,
+				A11700000000000000000011,
+				A11700000000000000000012,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A11700000000000000000005 /* Shop */,
+			);
+			name = Shop;
+			packageProductDependencies = (
+			);
+			productName = Shop;
+			productReference = A11700000000000000000003;
+			productType = "com.apple.product-type.application";
+		};
+		A11700000000000000000021 /* ShopUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A11700000000000000000032;
+			buildPhases = (
+				A11700000000000000000013,
+				A11700000000000000000014,
+				A11700000000000000000015,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A11700000000000000000022,
+			);
+			fileSystemSynchronizedGroups = (
+				A11700000000000000000006 /* ShopUITests */,
+			);
+			name = ShopUITests;
+			packageProductDependencies = (
+				A11700000000000000000002 /* AccessibilityTour */,
+			);
+			productName = ShopUITests;
+			productReference = A11700000000000000000004;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		A11700000000000000000022 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A11700000000000000000020 /* Shop */;
+			targetProxy = A11700000000000000000023;
+		};
+		A11700000000000000000023 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A11700000000000000000024 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A11700000000000000000020;
+			remoteInfo = Shop;
+		};
+		A11700000000000000000024 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					A11700000000000000000021 = {
+						TestTargetID = A11700000000000000000020;
+					};
+				};
+			};
+			buildConfigurationList = A11700000000000000000030;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A11700000000000000000007;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				A11700000000000000000025 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = A11700000000000000000008 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A11700000000000000000020 /* Shop */,
+				A11700000000000000000021 /* ShopUITests */,
+			);
+		};
+		A11700000000000000000025 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+		A11700000000000000000002 /* AccessibilityTour */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = AccessibilityTour;
+		};
+		A11700000000000000000040 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+			};
+			name = Debug;
+		};
+		A11700000000000000000041 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				CURRENT_PROJECT_VERSION = 1;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 6.0;
+				TARGETED_DEVICE_FAMILY = 1;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A11700000000000000000042 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.shop;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			};
+			name = Debug;
+		};
+		A11700000000000000000043 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.shop;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+			};
+			name = Release;
+		};
+		A11700000000000000000044 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.shop.uitests;
+				TEST_TARGET_NAME = Shop;
+			};
+			name = Debug;
+		};
+		A11700000000000000000045 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				PRODUCT_BUNDLE_IDENTIFIER = com.example.shop.uitests;
+				TEST_TARGET_NAME = Shop;
+			};
+			name = Release;
+		};
+		A11700000000000000000030 /* Project */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11700000000000000000040 /* Debug */,
+				A11700000000000000000041 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A11700000000000000000031 /* Shop */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11700000000000000000042 /* Debug */,
+				A11700000000000000000043 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A11700000000000000000032 /* ShopUITests */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A11700000000000000000044 /* Debug */,
+				A11700000000000000000045 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = A11700000000000000000024 /* Project object */;
+}
