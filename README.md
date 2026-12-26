@@ -1,5 +1,7 @@
 # AccessibilityTour
 
+[![CI](https://github.com/Gomarov/AccessibilityTour/actions/workflows/ci.yml/badge.svg)](https://github.com/Gomarov/AccessibilityTour/actions/workflows/ci.yml)
+
 Walk through the screens of your iOS app in a UI test, run Apple's accessibility audit on each one, and get one readable report.
 
 ```swift
