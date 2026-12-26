@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: macos-26
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - run: swift test
+
+  example:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - name: Choose a simulator
+        run: |
+          id=$(xcrun simctl list devices available --json \
+            | jq -r '[.devices | to_entries[] | select(.key | contains("iOS-26")) | .value[] | select(.name | startswith("iPhone 17"))][0].udid')
+          echo "SIMULATOR=$id" >> "$GITHUB_ENV"
+          xcrun simctl bootstatus "$id" -b
+      - name: Accessibility tour of the example app
+        env:
+          TEST_RUNNER_ACCESSIBILITY_TOUR_REPORTS: ${{ runner.temp }}/reports
+        run: |
+          xcodebuild test -project Example/Shop.xcodeproj -scheme Shop \
+            -destination "platform=iOS Simulator,id=$SIMULATOR" \
+            -resultBundlePath "$RUNNER_TEMP/Shop.xcresult" -quiet
+      - name: Show the reports in the job summary
+        if: always()
+        run: cat "$RUNNER_TEMP"/reports/*.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: accessibility-reports
+          path: |
+            ${{ runner.temp }}/reports
+            ${{ runner.temp }}/Shop.xcresult

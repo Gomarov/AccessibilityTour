@@ -101,7 +101,7 @@ xcodebuild test -scheme MyApp -destination 'platform=iOS Simulator,name=iPhone 1
 cat reports/*.md >> "$GITHUB_STEP_SUMMARY"
 ```
 
-This works in the simulator, because there the tests can write to the disk of the Mac.
+This works in the simulator, because there the tests can write to the disk of the Mac. [ci.yml](.github/workflows/ci.yml) of this repository is a complete example.
 
 ## Good to know
 
